@@ -427,6 +427,7 @@ void PrimaryGeneratorAction::SetSourceShape(G4String newValue){
 }
 void PrimaryGeneratorAction::SetSourcePosition(G4ThreeVector newPosition){
 	 CentreCoords = newPosition;
+	 fAction0->SetCentre(newPosition);
 	 if (particleType == 3){
 		 fDetector->SetBiSourcePosition(newPosition);
 	 }
@@ -505,6 +506,7 @@ void PrimaryGeneratorAction::SetSourceEnergy(G4double newEnergy)
 	if (newEnergy>0)
 	{
 		fSourceEnergy = newEnergy;
+		fAction0->SetNeutronEnergy(newEnergy);
 	}
 	else{
 		G4cerr << "New energy is < 0." << G4endl;
